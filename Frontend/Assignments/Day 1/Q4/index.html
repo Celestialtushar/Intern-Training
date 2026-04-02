@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Model Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <h1>Box Model Explorer</h1>
+
+        <section class="container">
+
+            <!-- Content Box -->
+            <section>
+                <h2>Content-Box</h2>
+                <div class="box content-box"></div>
+                <p>
+                    Rendered width = 350px <br>
+                    (300 + 20 + 20 + 5 + 5)
+                </p>
+            </section>
+
+            <!-- Border Box -->
+            <section>
+                <h2>Border-Box</h2>
+                <div class="box border-box"></div>
+                <p>
+                    Rendered width = 300px <br>
+                    (content shrinks to fit padding + border)
+                </p>
+            </section>
+
+        </section>
+    </main>
+
+</body>
+</html>

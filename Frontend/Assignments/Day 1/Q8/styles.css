@@ -1,0 +1,82 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* Container */
+.card-container {
+    display: flex;
+    flex-wrap: wrap; /* allows wrapping */
+    gap: 20px; /* spacing between cards */
+}
+
+/* Card */
+.card {
+    display: flex;
+    flex-direction: column; /* vertical layout */
+    flex: 1 1 calc(33.333% - 20px); /* 3 per row */
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    background-color: white;
+}
+
+/* Equal height behavior comes naturally from flexbox rows */
+
+/* Image placeholder */
+.image {
+    height: 150px;
+    background-color: lightblue;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Description grows */
+.desc {
+    flex-grow: 1; /* pushes button down */
+    margin: 10px 0;
+}
+
+/* Price */
+.price {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px;
+    border: none;
+    background-color: #00adb5;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Tablet (2 per row) */
+@media (max-width: 1024px) {
+    .card {
+        flex: 1 1 calc(50% - 20px);
+    }
+}
+
+/* Mobile (1 per row) */
+@media (max-width: 768px) {
+    .card {
+        flex: 1 1 100%;
+    }
+}

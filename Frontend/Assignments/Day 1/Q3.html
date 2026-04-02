@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarterly Sales Report</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+
+        /* Right align numeric values */
+        td {
+            text-align: right;
+        }
+
+        /* Left align row headers */
+        th[scope="row"] {
+            text-align: left;
+        }
+
+        /* Header styling */
+        thead th {
+            background-color: #f2f2f2;
+        }
+
+        /* Alternating row colors */
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tfoot {
+            font-weight: bold;
+            background-color: #eaeaea;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <h1>Company Sales Report</h1>
+
+        <table>
+            <caption>Quarterly Sales Report (2026)</caption>
+
+            <!-- Table Header -->
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Q1</th>
+                    <th scope="col">Q2</th>
+                    <th scope="col">Q3</th>
+                    <th scope="col">Q4</th>
+                    <th scope="col">Total</th>
+                </tr>
+            </thead>
+
+            <!-- Table Body -->
+            <tbody>
+                <tr>
+                    <th scope="row">Alpha</th>
+                    <td>1200</td>
+                    <td>1500</td>
+                    <td>1700</td>
+                    <td>1600</td>
+                    <td>6000</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Beta</th>
+                    <td>1000</td>
+                    <td>1300</td>
+                    <td>1400</td>
+                    <td>1500</td>
+                    <td>5200</td>
+                </tr>
+
+                <tr>
+                    <th scope="row">Gamma</th>
+                    <td>900</td>
+                    <td>1100</td>
+                    <td>1200</td>
+                    <td>1300</td>
+                    <td>4500</td>
+                </tr>
+
+                <!-- Total Row -->
+                <tr>
+                    <th scope="row">Total</th>
+                    <td>3100</td>
+                    <td>3900</td>
+                    <td>4300</td>
+                    <td>4400</td>
+                    <td>15700</td>
+                </tr>
+            </tbody>
+
+            <!-- Table Footer -->
+            <tfoot>
+                <tr>
+                    <th scope="row" colspan="5">Grand Total</th>
+                    <td>15700</td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </main>
+
+</body>
+</html>

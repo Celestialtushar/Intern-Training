@@ -1,0 +1,59 @@
+/* Specificity: 0-0-1 */
+li {
+    font-size: 16px;
+    color: gray;
+}
+
+/* Specificity: 0-1-0 */
+.highlight {
+    color: blue;
+}
+
+/* Specificity: 1-0-0 */
+#special {
+    color: red;
+    font-weight: bold;
+}
+
+/* Specificity: 0-1-1 */
+li:nth-child(even) {
+    background-color: lightyellow;
+}
+
+/* Specificity: 0-1-1 */
+li:nth-child(odd) {
+    background-color: lightgray;
+}
+
+/* Specificity: 0-1-1 */
+li:first-child {
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+/* Specificity: 0-1-1 */
+li:last-child {
+    font-style: italic;
+}
+
+/* Specificity: 0-1-1 */
+li:hover {
+    text-decoration: underline;
+    transform: scale(1.02);
+    cursor: pointer;
+}
+
+/*
+Specificity Demonstration:
+
+1. li → (0-0-1) sets base color gray
+2. .highlight → (0-1-0) overrides li → blue
+3. #special → (1-0-0) overrides BOTH → red
+
+Example:
+Item 5 has id="special"
+Even if it had class="highlight", ID wins because:
+1-0-0 > 0-1-0 > 0-0-1
+
+This shows how CSS cascade + specificity works.
+*/

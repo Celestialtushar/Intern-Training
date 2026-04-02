@@ -1,0 +1,959 @@
+{
+  "info": {
+    "_postman_id": "day2-task-api-collection",
+    "name": "Day2-TaskAPI",
+    "description": "FastAPI Task Management System with JSON Storage - Complete Test Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Register user successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "    pm.expect(pm.response.json()).to.have.property('username');",
+                  "    pm.expect(pm.response.json()).to.have.property('email');",
+                  "    pm.expect(pm.response.json()).to.not.have.property('password');",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    pm.environment.set('userId', pm.response.json().id);",
+                  "    pm.environment.set('username', pm.response.json().username);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"securepassword123\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/register",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "Register a new user\n- Status: 201 Created\n- username: 3-30 characters\n- email: Valid email format\n- password: Minimum 8 characters"
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('username');",
+                  "    pm.expect(pm.response.json()).to.have.property('id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"securepassword123\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/login",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Login user with credentials\n- Status: 200 OK if credentials valid\n- Status: 401 Unauthorized if credentials invalid"
+          },
+          "response": []
+        },
+        {
+          "name": "List All Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List users successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('users');",
+                  "    pm.expect(pm.response.json()).to.have.property('total');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/users",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Get all registered users\n- Status: 200 OK"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Get user successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('username');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Get user by ID\n- Status: 200 OK if found\n- Status: 404 Not Found if user doesn't exist"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Delete user successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Delete user by ID\n- Status: 200 OK if deleted\n- Status: 404 Not Found if user doesn't exist"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Create task successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "    pm.expect(pm.response.json()).to.have.property('id');",
+                  "    pm.expect(pm.response.json()).to.have.property('title');",
+                  "    pm.expect(pm.response.json()).to.have.property('status');",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    pm.environment.set('taskId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete project documentation\",\n  \"description\": \"Write comprehensive docs for the API\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?owner=alice",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "owner",
+                  "value": "alice"
+                }
+              ]
+            },
+            "description": "Create a new task\n- Status: 201 Created\n- title: 3-100 characters (required)\n- description: Optional, max 500 characters\n- priority: low, medium, high (default: medium)\n- owner: Username (query parameter)"
+          },
+          "response": []
+        },
+        {
+          "name": "List All Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List tasks successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('tasks');",
+                  "    pm.expect(pm.response.json()).to.have.property('total');",
+                  "    pm.expect(pm.response.json()).to.have.property('page');",
+                  "    pm.expect(pm.response.json()).to.have.property('limit');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "List all tasks with pagination\n- Status: 200 OK\n- Query parameters: page, limit, status, priority, owner"
+          },
+          "response": []
+        },
+        {
+          "name": "List Tasks - Filter by Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?status=pending&page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filter tasks by status\n- status: pending, in_progress, completed, cancelled"
+          },
+          "response": []
+        },
+        {
+          "name": "List Tasks - Filter by Priority",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?priority=high&page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "priority",
+                  "value": "high"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filter tasks by priority\n- priority: low, medium, high"
+          },
+          "response": []
+        },
+        {
+          "name": "List Tasks - Filter by Owner",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?owner=alice&page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "owner",
+                  "value": "alice"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filter tasks by owner username"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Get task successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('id');",
+                  "    pm.expect(pm.response.json()).to.have.property('title');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks",
+                "1"
+              ]
+            },
+            "description": "Get task by ID\n- Status: 200 OK if found\n- Status: 404 Not Found if task doesn't exist"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Update task successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('updated_at');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated task title\",\n  \"description\": \"Updated description\",\n  \"status\": \"in_progress\",\n  \"priority\": \"medium\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks",
+                "1"
+              ]
+            },
+            "description": "Fully update a task (PUT)\n- Status: 200 OK if updated\n- All fields are optional but at least one must be provided\n- Status: 404 Not Found if task doesn't exist"
+          },
+          "response": []
+        },
+        {
+          "name": "Partial Update Task (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Partial update task successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('updated_at');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks",
+                "1"
+              ]
+            },
+            "description": "Partially update a task (PATCH)\n- Status: 200 OK if updated\n- Only provided fields are updated\n- Status: 404 Not Found if task doesn't exist"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Delete task successfully', function() {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "    pm.expect(pm.response.json()).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks/1",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks",
+                "1"
+              ]
+            },
+            "description": "Delete task by ID\n- Status: 200 OK if deleted\n- Status: 404 Not Found if task doesn't exist"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "Invalid Email Format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Invalid email returns 422', function() {",
+                  "    pm.expect(pm.response.code).to.equal(422);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"invalid-email-format\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/register",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "Test invalid email format\n- Expected Status: 422 Unprocessable Entity"
+          },
+          "response": []
+        },
+        {
+          "name": "Password Too Short",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Short password returns 422', function() {",
+                  "    pm.expect(pm.response.code).to.equal(422);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"short\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/register",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "Test password validation\n- Expected Status: 422 Unprocessable Entity"
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Duplicate username returns 409', function() {",
+                  "    pm.expect(pm.response.code).to.equal(409);",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alice\",\n  \"email\": \"another@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/register",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "register"
+              ]
+            },
+            "description": "Test duplicate username detection\n- Expected Status: 409 Conflict"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Credentials - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Invalid credentials returns 401', function() {",
+                  "    pm.expect(pm.response.code).to.equal(401);",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"nonexistent\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/login",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Test invalid login credentials\n- Expected Status: 401 Unauthorized"
+          },
+          "response": []
+        },
+        {
+          "name": "User Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User not found returns 404', function() {",
+                  "    pm.expect(pm.response.code).to.equal(404);",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/users/999",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "users",
+                "999"
+              ]
+            },
+            "description": "Test getting non-existent user\n- Expected Status: 404 Not Found"
+          },
+          "response": []
+        },
+        {
+          "name": "Task Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Task not found returns 404', function() {",
+                  "    pm.expect(pm.response.code).to.equal(404);",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks/999",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks",
+                "999"
+              ]
+            },
+            "description": "Test getting non-existent task\n- Expected Status: 404 Not Found"
+          },
+          "response": []
+        },
+        {
+          "name": "Task Title Too Short",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Short task title returns 422', function() {",
+                  "    pm.expect(pm.response.code).to.equal(422);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"ab\",\n  \"description\": \"Too short title\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?owner=alice",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "owner",
+                  "value": "alice"
+                }
+              ]
+            },
+            "description": "Test task title validation (min 3 chars)\n- Expected Status: 422 Unprocessable Entity"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Task Priority",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Invalid priority returns 422', function() {",
+                  "    pm.expect(pm.response.code).to.equal(422);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Task\",\n  \"description\": \"Invalid priority value\",\n  \"priority\": \"urgent\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/tasks?owner=alice",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "owner",
+                  "value": "alice"
+                }
+              ]
+            },
+            "description": "Test task priority enum validation\n- Expected Status: 422 Unprocessable Entity\n- Valid values: low, medium, high"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "API Health Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/health",
+              "protocol": "http",
+              "host": [
+                "127.0.0.1"
+              ],
+              "port": "8000",
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check API health status\n- Status: 200 OK"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "taskId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

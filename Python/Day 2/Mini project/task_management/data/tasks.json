@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Write quarterly report",
+      "description": "Complete Q1 2026 summary for stakeholders",
+      "status": "in_progress",
+      "priority": "high",
+      "owner": "alice",
+      "created_at": "2026-03-20T10:00:00",
+      "updated_at": "2026-03-21T14:30:00"
+    },
+    {
+      "id": 2,
+      "title": "Review API documentation",
+      "description": "Check for outdated endpoints and missing examples",
+      "status": "pending",
+      "priority": "medium",
+      "owner": "bob",
+      "created_at": "2026-03-21T09:15:00",
+      "updated_at": "2026-03-21T09:15:00"
+    },
+    {
+      "id": 3,
+      "title": "Fix database connection issue",
+      "description": null,
+      "status": "completed",
+      "priority": "high",
+      "owner": "alice",
+      "created_at": "2026-03-19T08:30:00",
+      "updated_at": "2026-03-20T16:45:00"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+/* Animations & Transitions */
+
+/* Hero Section Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+/* Scroll Down Indicator Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.scroll-indicator {
+  animation: bounce 2.5s infinite;
+}
+
+/* Navigation Bar Animation */
+nav {
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+section {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Card Hover Transformations */
+@keyframes cardLift {
+  from {
+    box-shadow: 0 4px 6px var(--shadow-light);
+    transform: translateY(0);
+  }
+  to {
+    box-shadow: 0 12px 24px var(--card-hover-shadow);
+    transform: translateY(-8px);
+  }
+}
+
+.project-card:hover {
+  animation: cardLift 0.3s ease-out forwards;
+}
+
+/* Image Zoom Effect (on hover) */
+@keyframes imageZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.project-image-container {
+  transition: transform var(--transition-base);
+}
+
+.project-card:hover .project-image-container {
+  animation: imageZoom 0.3s ease-out forwards;
+}
+
+/* Link Underline Animation */
+@keyframes underlineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.nav-links a::after {
+  animation: underlineGrow var(--transition-base) ease-out forwards;
+}
+
+/* Button Press Effect */
+@keyframes buttonPress {
+  0% {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--shadow-dark);
+  }
+  50% {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px var(--shadow-medium);
+  }
+}
+
+.btn-primary:active {
+  animation: buttonPress 0.2s ease-out;
+}
+
+/* Form Focus Glow */
+@keyframes focusGlow {
+  from {
+    box-shadow: 0 0 0 0 var(--focus-ring);
+  }
+  to {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  animation: focusGlow 0.3s ease-out;
+}
+
+/* Testimonial Card Hover */
+@keyframes testimonialLift {
+  from {
+    box-shadow: 0 4px 6px var(--shadow-light);
+    transform: translateY(0);
+  }
+  to {
+    box-shadow: 0 12px 24px var(--card-hover-shadow);
+    transform: translateY(-8px);
+  }
+}
+
+.testimonial-card:hover {
+  animation: testimonialLift 0.3s ease-out forwards;
+}
+
+/* Timeline Fade-in */
+@keyframes timelineSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.timeline-entry:nth-child(odd) .timeline-content {
+  animation: timelineSlideIn 0.5s ease-out;
+}
+
+@keyframes timelineSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.timeline-entry:nth-child(even) .timeline-content {
+  animation: timelineSlideInRight 0.5s ease-out;
+}
+
+/* Stagger Animation for Multiple Elements */
+.project-card {
+  animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.project-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.project-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.project-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.project-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.project-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.project-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Social Link Hover Animation */
+@keyframes socialLift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+.social-link:hover {
+  animation: socialLift 0.3s ease-out forwards;
+}
+
+/* Skill Tag Hover Animation */
+@keyframes skillTagLift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.skill-tag:hover {
+  animation: skillTagLift 0.3s ease-out forwards;
+}
+
+/* Loading Spinner (for future use) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Smooth Color Transitions */
+* {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: background-color 0.01ms, color 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Button Transition */
+.btn {
+  transition: all var(--transition-base);
+}
+
+/* Link Transition */
+a {
+  transition: color var(--transition-base), text-decoration var(--transition-base);
+}
+
+/* Form Input Transition */
+input,
+textarea,
+select {
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+/* Card Transition */
+.card {
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}

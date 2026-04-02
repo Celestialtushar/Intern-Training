@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional portfolio showcasing projects, experience, and skills with a fully responsive design.">
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:title" content="My Professional Portfolio">
+  <meta property="og:description" content="Explore my latest projects, experience, and skills in web development and design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourportfolio.com">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <title>My Portfolio | Web Developer & Designer</title>
+</head>
+<body>
+  <!-- Skip Navigation Link (Accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-logo">Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light theme">☀️</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Hi, I'm Tushar Bulla</h1>
+        <p class="tagline">Full Stack Developer & Creative Designer</p>
+        <p style="font-size: 1.1rem; margin-bottom: var(--spacing-2xl); opacity: 0.9;">
+          Building beautiful, responsive web experiences with modern technologies
+        </p>
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+      </div>
+      <!-- Scroll Down Indicator -->
+      <div class="scroll-indicator" aria-hidden="true">⬇️</div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+      <h2>About Me</h2>
+      <div class="about">
+        <div class="about-image">👨‍💻</div>
+        <div>
+          <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: var(--spacing-lg);">
+            I'm a passionate full-stack developer with 5+ years of experience building responsive web applications. 
+            I specialize in creating intuitive user interfaces and robust backend systems. When I'm not coding, 
+            you'll find me exploring new technologies, contributing to open source, or enjoying the outdoors.
+          </p>
+          <p style="margin-bottom: var(--spacing-2xl);">
+            My journey in tech started with a curiosity about how websites work, and it's evolved into a career 
+            where I help businesses and individuals bring their digital visions to life.
+          </p>
+          <h3 style="margin-bottom: var(--spacing-lg);">Technical Skills</h3>
+          <div class="skills-container">
+            <div>
+              <h4 style="margin-bottom: var(--spacing-md);">Frontend</h4>
+              <div class="skill-group">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Vue.js</span>
+                <span class="skill-tag">Responsive Design</span>
+              </div>
+            </div>
+            <div style="margin-top: var(--spacing-lg);">
+              <h4 style="margin-bottom: var(--spacing-md);">Backend</h4>
+              <div class="skill-group">
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">API Design</span>
+                <span class="skill-tag">Docker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="container">
+      <h2>Featured Projects</h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-image-container">🏠</div>
+          <div class="project-content">
+            <h3 class="project-title">Real Estate Platform</h3>
+            <p class="project-description">
+              A comprehensive real estate listing platform with advanced filtering, property details, 
+              and user authentication.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">MongoDB</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-image-container">🛍️</div>
+          <div class="project-content">
+            <h3 class="project-title">E-Commerce Store</h3>
+            <p class="project-description">
+              Full-featured online store with product catalog, shopping cart, secure checkout, 
+              and admin dashboard.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Vue.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">PostgreSQL</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-image-container">📱</div>
+          <div class="project-content">
+            <h3 class="project-title">Task Management App</h3>
+            <p class="project-description">
+              Collaborative task management application with real-time updates, 
+              team collaboration features, and deadline tracking.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Firebase</span>
+              <span class="tech-tag">Tailwind</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+
+        <!-- Project 4 (Spans 2 columns on desktop) -->
+        <article class="project-card">
+          <div class="project-image-container">🎓</div>
+          <div class="project-content">
+            <h3 class="project-title">Online Learning Platform</h3>
+            <p class="project-description">
+              Comprehensive e-learning platform featuring video lessons, quizzes, progress tracking, 
+              certification system, and interactive community forums for student engagement and learning.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Stripe</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card">
+          <div class="project-image-container">💰</div>
+          <div class="project-content">
+            <h3 class="project-title">Personal Finance Tracker</h3>
+            <p class="project-description">
+              Smart financial application for tracking expenses, budgeting, 
+              and analyzing spending patterns with visual charts.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Chart.js</span>
+              <span class="tech-tag">SQLite</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card">
+          <div class="project-image-container">🤖</div>
+          <div class="project-content">
+            <h3 class="project-title">AI Content Generator</h3>
+            <p class="project-description">
+              Intelligent content generation tool powered by machine learning 
+              for blog posts, social media content, and marketing copy.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Vue.js</span>
+              <span class="tech-tag">Python ML</span>
+              <span class="tech-tag">API Integration</span>
+            </div>
+            <a href="#" class="btn btn-primary">View Project</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience/Timeline Section -->
+    <section id="experience" class="container">
+      <h2>Professional Experience</h2>
+      <div class="timeline">
+        <!-- Timeline Entry 1 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2023 - Present</span>
+            <h3 class="timeline-title">Senior Full Stack Developer</h3>
+            <p class="timeline-company">Tech Innovations Inc.</p>
+            <p class="timeline-description">
+              Leading development of scalable web applications, mentoring junior developers, 
+              and architecting microservices infrastructure. Improved application performance by 40%.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Entry 2 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2021 - 2023</span>
+            <h3 class="timeline-title">Full Stack Developer</h3>
+            <p class="timeline-company">Digital Solutions Agency</p>
+            <p class="timeline-description">
+              Developed and maintained multiple client projects, implemented responsive designs, 
+              and optimized database queries for better performance. Increased customer satisfaction by 35%.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Entry 3 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2020 - 2021</span>
+            <h3 class="timeline-title">Front End Developer</h3>
+            <p class="timeline-company">StartUp Ventures</p>
+            <p class="timeline-description">
+              Collaborated with UX/UI designers to implement pixel-perfect interfaces, 
+              built reusable component libraries, and ensured cross-browser compatibility.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Entry 4 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2019 - 2020</span>
+            <h3 class="timeline-title">Junior Web Developer</h3>
+            <p class="timeline-company">Web Design Studio</p>
+            <p class="timeline-description">
+              Started my career learning full-stack development, building websites for small businesses, 
+              and assisting senior developers with code reviews and debugging.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Entry 5 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2019</span>
+            <h3 class="timeline-title">Web Development Bootcamp</h3>
+            <p class="timeline-company">Code Academy Online</p>
+            <p class="timeline-description">
+              Completed intensive 12-week bootcamp covering HTML, CSS, JavaScript, React, Node.js, 
+              and built 5 capstone projects with a team.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Entry 6 -->
+        <div class="timeline-entry">
+          <div class="timeline-content">
+            <span class="timeline-date">2018</span>
+            <h3 class="timeline-title">Bachelor's Degree in Computer Science</h3>
+            <p class="timeline-company">State University</p>
+            <p class="timeline-description">
+              Earned degree with focus on software engineering and web technologies. 
+              Maintained 3.8 GPA and completed several academic research projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="container">
+      <h2>What People Say</h2>
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <article class="testimonial-card">
+          <p class="testimonial-quote">
+            Tushar delivered an exceptional website for our company. The design is modern, 
+            the code is clean, and the performance is outstanding. Highly recommended!
+          </p>
+          <p class="testimonial-author">Sarah Chen</p>
+          <p class="testimonial-role">CEO, TechStart Solutions</p>
+        </article>
+
+        <!-- Testimonial 2 -->
+        <article class="testimonial-card">
+          <p class="testimonial-quote">
+            Working with Tushar was a pleasure. They understood our vision perfectly and 
+            translated it into a beautiful, fully responsive product. Great communication!
+          </p>
+          <p class="testimonial-author">Marcus Bulla</p>
+          <p class="testimonial-role">Founder, Creative Agency Co.</p>
+        </article>
+
+        <!-- Testimonial 3 -->
+        <article class="testimonial-card">
+          <p class="testimonial-quote">
+            Tushar's attention to detail and problem-solving skills are incredible. 
+            They tackled complex challenges with ease and delivered ahead of schedule.
+          </p>
+          <p class="testimonial-author">Emily Rodriguez</p>
+          <p class="testimonial-role">Product Manager, Digital Ventures</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+      <h2>Get In Touch</h2>
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div>
+          <h3 style="margin-bottom: var(--spacing-lg);">Send Me a Message</h3>
+          <form class="contact-form" action="#" method="POST">
+            <fieldset>
+              <legend class="visually-hidden">Contact Form</legend>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name *</label>
+                  <input type="text" id="name" name="name" required aria-required="true" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" required aria-required="true" placeholder="john@example.com">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required aria-required="true">
+                  <option value="">Select a subject</option>
+                  <option value="project-inquiry">Project Inquiry</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="freelance">Freelance Work</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required aria-required="true" placeholder="Tell me about your project..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </fieldset>
+          </form>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h3 style="margin-bottom: var(--spacing-lg);">Contact Information</h3>
+          <div class="contact-details">
+            <!-- Phone -->
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-info">
+                <span class="contact-label">Phone</span>
+                <a href="tel:+15551234567" class="contact-value">(555) 123-4567</a>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-info">
+                <span class="contact-label">Email</span>
+                <a href="mailto:hello@example.com" class="contact-value">hello@example.com</a>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-info">
+                <span class="contact-label">Location</span>
+                <p class="contact-value">San Francisco, CA 94105, USA</p>
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="contact-item">
+              <div class="contact-icon">⏰</div>
+              <div class="contact-info">
+                <span class="contact-label">Availability</span>
+                <p class="contact-value">Open to freelance and full-time roles</p>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div>
+              <p style="font-weight: 600; margin-bottom: var(--spacing-md);">Connect with Me</p>
+              <div class="social-links">
+                <a href="https://linkedin.com" class="social-link" aria-label="LinkedIn" title="Visit LinkedIn">in</a>
+                <a href="https://github.com" class="social-link" aria-label="GitHub" title="Visit GitHub">⚙️</a>
+                <a href="https://twitter.com" class="social-link" aria-label="Twitter" title="Visit Twitter">𝕏</a>
+                <a href="https://portfolio.com" class="social-link" aria-label="Portfolio" title="Visit Portfolio">🌐</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <!-- Quick Links -->
+        <section class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+          </ul>
+        </section>
+
+        <!-- Resources -->
+        <section class="footer-section">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </section>
+
+        <!-- Social Links -->
+        <section class="footer-section">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://linkedin.com">LinkedIn</a></li>
+            <li><a href="https://github.com">GitHub</a></li>
+            <li><a href="https://twitter.com">Twitter</a></li>
+            <li><a href="https://instagram.com">Instagram</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Tushar Bulla. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript: Single line for dark mode toggle -->
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function() { document.body.classList.toggle('dark-theme'); });
+
+    // Update active nav link on scroll
+    document.querySelectorAll('a.nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('a.nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Auto-detect dark mode preference and apply it on page load
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.body.classList.add('dark-theme');
+      document.getElementById('theme-toggle').textContent = '🌙';
+    } else {
+      document.getElementById('theme-toggle').textContent = '☀️';
+    }
+
+    // Listen to system dark mode changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (e.matches) {
+        document.body.classList.add('dark-theme');
+        document.getElementById('theme-toggle').textContent = '🌙';
+      } else {
+        document.body.classList.remove('dark-theme');
+        document.getElementById('theme-toggle').textContent = '☀️';
+      }
+    });
+
+    // Update theme toggle emoji when clicked
+    const originalThemeToggleClick = document.getElementById('theme-toggle').onclick;
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+      this.textContent = document.body.classList.contains('dark-theme') ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>

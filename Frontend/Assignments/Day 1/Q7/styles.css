@@ -1,0 +1,95 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar container */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* left - center - right */
+    align-items: center;
+    flex-wrap: wrap; /* allows wrapping when needed */
+    padding: 15px 30px;
+    background-color: #222;
+}
+
+/* Logo */
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Navigation links container */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap; /* ensures links wrap if overflow */
+    justify-content: center;
+}
+
+/* Links */
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background-color: #00adb5;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00adb5;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* CTA Button */
+.btn {
+    background-color: #00adb5;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* 📱 Mobile (≤768px) */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column; /* stack vertically */
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-direction: column; /* links stacked */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cta {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
